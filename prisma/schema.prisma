@@ -1,0 +1,40 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model VideoProject {
+  id               String   @id @default(cuid())
+  userId           String?  // Firebase UID
+  inputMode        String   @default("link") // "link" or "prompt"
+  articleUrl       String
+  summaryText      String?
+  audioUrl         String?
+  status           Status   @default(PENDING)
+  errorMessage     String?
+  videoDownloadUrl String?
+  
+  // Customization Options
+  style            String?  @default("Modern")
+  music            String?  @default("Trending")
+  duration         Int?     @default(30)
+  quality          String?  @default("HD")
+  aspectRatio      String?  @default("9:16")
+  backgroundImageUrl String?
+  customAudioUrl     String?
+  
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+enum Status {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}

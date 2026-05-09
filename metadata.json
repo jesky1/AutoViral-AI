@@ -1,0 +1,6 @@
+{
+  "name": "AutoViral-AI",
+  "description": "Turn news articles into viral TikTok videos automatically using AI summarization and text-to-speech.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": []
+}
